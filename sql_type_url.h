@@ -46,7 +46,12 @@ public:
   bool Item_hybrid_func_fix_attributes(
     THD *, const LEX_CSTRING &, Type_handler_hybrid_field_type *,
     Type_all_attributes *, Item **, uint) const override;
+#if MYSQL_VERSION_ID >= 130200
+  const Type_handler *type_handler_for_tmp_table(
+    const Item *, const Tmp_field_param *) const override;
+#else
   const Type_handler *type_handler_for_tmp_table(const Item *) const override;
+#endif
   bool Item_append_extended_type_info(Send_field_extended_metadata *to,
                                       const Item *) const override
   { return to->set_data_type_name(name_on_client); }

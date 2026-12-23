@@ -147,7 +147,12 @@ bool Type_handler_url::Item_hybrid_func_fix_attributes(
 }
 
 const Type_handler *
+#if MYSQL_VERSION_ID >= 130200
+Type_handler_url::type_handler_for_tmp_table(const Item *,
+                                             const Tmp_field_param *) const
+#else
 Type_handler_url::type_handler_for_tmp_table(const Item *) const
+#endif
 { return &type_handler_url; }
 
 void Field_url::sql_type(String &out) const
